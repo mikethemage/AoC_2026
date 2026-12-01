@@ -1,0 +1,30 @@
+{
+  "$schema": "http://json.schemastore.org/template",
+  "author": "mikethemage",
+  "classifications": [ "Console", "AdventOfCode" ],
+  "identity": "AoC.2026.Day.CSharp",
+  "name": "Advent of Code 2026 Day",
+  "shortName": "aocday",
+  "tags": {
+    "language": "C#",
+    "type": "project"
+  },
+  "sourceName": "AoCDayTemplate",
+  "preferNameDirectory": true,
+  "symbols": {
+    "day": {
+      "type": "parameter",
+      "datatype": "integer",
+      "description": "The puzzle day number",
+      "isRequired": true,
+      "replaces": "__DAY__"
+    }
+  },
+  "sources": [
+    {
+      "modifiers": [
+        { "exclude": [ ".template.config/**", "bin/**", "obj/**", "**/*.user" ] }
+      ]
+    }
+  ]
+}
