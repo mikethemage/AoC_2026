@@ -38,7 +38,9 @@ The template project is not part of the solution.
 2. Paste your puzzle input into `input.txt`.
 3. Write `Part1` and `Part2` in `Solution.cs`. Each receives the file as an array of lines and returns the answer as a string. Convert numeric answers with `ToString()`.
 
-If Part 2 has a different example, add `samplePart2.txt` to the day's folder. Sample runs of Part 2 then use it in place of `sample.txt`.
+If the puzzle gives several examples, add more files named `sample*.txt` (for example `sample2.txt`) to the day's folder. Sample runs use every one, in name order, and label each result with its file name.
+
+If a part has its own example, add `samplePart1.txt` and/or `samplePart2.txt` (or `samplePart1*.txt` / `samplePart2*.txt` for several). Sample runs of that part then use those in place of the general samples; a part with no such files falls back to `sample*.txt`.
 
 All `.txt` files in a day's folder are copied to the build output, and the program reads them from there. Build again after editing one (`dotnet run` does this for you).
 

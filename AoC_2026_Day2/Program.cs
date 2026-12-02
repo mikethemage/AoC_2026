@@ -37,35 +37,52 @@ internal class Program
 
         foreach (int part in parts)
         {
-            string path = GetInputPath(source, part);
-            if (!File.Exists(path))
+            List<string> paths = GetInputPaths(source, part);
+            if (paths.Count == 0)
             {
-                Console.Error.WriteLine($"File not found: {path}");
+                Console.Error.WriteLine($"No {source} file found in {AppContext.BaseDirectory}");
                 return 1;
             }
 
-            string[] lines = File.ReadAllLines(path);
-            if (lines.Length == 0)
+            foreach (string path in paths)
             {
-                Console.Error.WriteLine($"Warning: {Path.GetFileName(path)} is empty.");
-            }
+                string[] lines = File.ReadAllLines(path);
+                if (lines.Length == 0)
+                {
+                    Console.Error.WriteLine($"Warning: {Path.GetFileName(path)} is empty.");
+                }
 
-            string answer = part == 1 ? Solution.Part1(lines) : Solution.Part2(lines);
-            Console.WriteLine($"Part {part} Solution: {answer}");
+                string answer = part == 1 ? Solution.Part1(lines) : Solution.Part2(lines);
+                string label = paths.Count > 1 ? $" [{Path.GetFileName(path)}]" : "";
+                Console.WriteLine($"Part {part}{label} Solution: {answer}");
+            }
         }
 
         return 0;
     }
 
-    // Some puzzles give Part 2 its own example: add samplePart2.txt and it is used automatically.
-    private static string GetInputPath(string source, int part)
+    // Samples: sample.txt, sample2.txt, sample3.txt ... (any sample*.txt) are all run, in name order.
+    // Part-specific samples: if samplePart1*.txt (or samplePart2*.txt) files exist, that part uses
+    // them instead of the general samples.
+    private static List<string> GetInputPaths(string source, int part)
     {
-        string part2Sample = Path.Combine(AppContext.BaseDirectory, "samplePart2.txt");
-        if (source == "sample" && part == 2 && File.Exists(part2Sample))
+        string dir = AppContext.BaseDirectory;
+
+        if (source != "sample")
         {
-            return part2Sample;
+            string path = Path.Combine(dir, $"{source}.txt");
+            return File.Exists(path) ? [path] : [];
         }
 
-        return Path.Combine(AppContext.BaseDirectory, $"{source}.txt");
+        List<string> partOnly = Directory.GetFiles(dir, $"samplePart{part}*.txt")
+            .OrderBy(f => f, StringComparer.OrdinalIgnoreCase).ToList();
+        if (partOnly.Count > 0)
+        {
+            return partOnly;
+        }
+
+        return Directory.GetFiles(dir, "sample*.txt")
+            .Where(f => !Path.GetFileName(f).StartsWith("samplePart", StringComparison.OrdinalIgnoreCase))
+            .OrderBy(f => f, StringComparer.OrdinalIgnoreCase).ToList();
     }
 }
