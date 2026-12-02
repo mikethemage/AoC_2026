@@ -490,3 +490,6 @@ $RECYCLE.BIN/
 input.txt
 # ...but keep the template's empty placeholder
 !templates/**/input.txt
+
+# Serena
+.serena/
