@@ -1,5 +1,8 @@
 <Solution>
   <Project Path="AoC_2026_Day1/AoC_2026_Day1.csproj" />
+  <Project Path="AoC_2026_Day10/AoC_2026_Day10.csproj" />
+  <Project Path="AoC_2026_Day11/AoC_2026_Day11.csproj" />
+  <Project Path="AoC_2026_Day12/AoC_2026_Day12.csproj" />
   <Project Path="AoC_2026_Day2/AoC_2026_Day2.csproj" />
   <Project Path="AoC_2026_Day3/AoC_2026_Day3.csproj" />
   <Project Path="AoC_2026_Day4/AoC_2026_Day4.csproj" />
